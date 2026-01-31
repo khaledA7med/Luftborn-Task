@@ -1,0 +1,21 @@
+/* Flex center utility */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Text truncation */
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Card base style */
+@mixin card {
+  background: $color-surface;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  padding: $space-4;
+}

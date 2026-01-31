@@ -1,0 +1,11 @@
+@use "../abstracts/variables" as v;
+
+.p-button {
+  border-radius: v.$radius-md;
+  font-weight: 500;
+}
+
+.p-button-primary {
+  background: v.$color-primary;
+  border-color: v.$color-primary;
+}

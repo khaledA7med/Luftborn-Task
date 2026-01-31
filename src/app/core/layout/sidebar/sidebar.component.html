@@ -1,0 +1,13 @@
+<aside class="sidebar">
+    <nav class="sidebar__nav">
+        <a *ngFor="let item of nav; trackBy: trackByLink" [routerLink]="item.link" routerLinkActive="is-active"
+            class="sidebar__link">
+            <img [src]="item.src" alt="{{ item.label }}">
+            <span>{{ item.label }}</span>
+        </a>
+    </nav>
+
+    <div class="sidebar__bottom">
+        <button pButton label="+ New Task" class="p-button-info w-full"></button>
+    </div>
+</aside>

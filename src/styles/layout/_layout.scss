@@ -1,0 +1,33 @@
+@use "../abstracts/variables" as v;
+
+.app-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: v.$topbar-height 1fr;
+  background: v.$color-bg;
+}
+
+.app-shell__body {
+  display: grid;
+  grid-template-columns: v.$sidebar-width 1fr;
+  min-height: 0;
+}
+
+.app-shell__content {
+  padding: v.$space-5;
+  overflow: auto;
+  background: v.$color-bg;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .app-shell__body {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell__body {
+    grid-template-columns: 1fr;
+  }
+}

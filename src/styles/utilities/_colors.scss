@@ -1,0 +1,86 @@
+@use "../abstracts/variables" as v;
+
+/* ===================================== */
+/* Text color utilities                  */
+/* ===================================== */
+
+.text-primary {
+  color: v.$color-primary !important;
+}
+
+.text-muted {
+  color: v.$color-muted !important;
+}
+
+.text-success {
+  color: v.$color-success !important;
+}
+
+.text-warning {
+  color: v.$color-warning !important;
+}
+
+.text-danger {
+  color: v.$color-danger !important;
+}
+
+/* ===================================== */
+/* Background color utilities            */
+/* ===================================== */
+
+.bg-primary {
+  background-color: v.$color-primary !important;
+  color: #ffffff;
+}
+
+.bg-surface {
+  background-color: v.$color-surface !important;
+}
+
+.bg-danger-soft {
+  background-color: rgba(220, 38, 38, 0.08);
+}
+
+.bg-warning-soft {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+.bg-success-soft {
+  background-color: rgba(22, 163, 74, 0.12);
+}
+
+/* ===================================== */
+/* Border utilities                      */
+/* ===================================== */
+
+.border {
+  border: 1px solid v.$color-border;
+}
+
+.border-danger {
+  border: 1px solid v.$color-danger;
+}
+
+.border-warning {
+  border: 1px solid v.$color-warning;
+}
+
+.border-success {
+  border: 1px solid v.$color-success;
+}
+
+/* ===================================== */
+/* Status helpers (Tasks)                */
+/* ===================================== */
+
+.status-overdue {
+  color: v.$color-danger;
+}
+
+.status-in-progress {
+  color: v.$color-warning;
+}
+
+.status-done {
+  color: v.$color-success;
+}

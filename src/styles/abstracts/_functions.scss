@@ -1,0 +1,11 @@
+@use "sass:color";
+
+/* Slightly darken a color */
+@function darken($clr, $amount: 8%) {
+  @return color.scale($clr, $lightness: -$amount);
+}
+
+/* Slightly lighten a color */
+@function lighten($clr, $amount: 8%) {
+  @return color.scale($clr, $lightness: $amount);
+}
