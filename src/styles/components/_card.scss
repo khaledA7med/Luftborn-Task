@@ -1,8 +1,0 @@
-@use "../abstracts/variables" as v;
-
-.ui-card {
-  background: v.$color-surface;
-  border-radius: v.$radius-md;
-  border: 1px solid v.$color-border;
-  padding: v.$space-4;
-}

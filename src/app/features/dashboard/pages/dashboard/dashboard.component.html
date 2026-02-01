@@ -1,0 +1,97 @@
+<section class="dashboard flex flex-column gap-5">
+
+    @if (loading()) {
+    <app-stats-card-skeleton />
+    <app-task-card-skeleton />
+    }
+
+    @else if (hasError()) {
+    <app-placeholder-page title="Something went wrong" description="Unable to load dashboard data." />
+    }
+
+    @else {
+
+    <!-- Stats -->
+    <div class="grid">
+        @for (stat of statistics(); track stat.id) {
+        <div class="col-12 md:col-6 xl:col-3">
+            <app-stats-card [title]="stat.title" [value]="stat.value" [meta]="stat.change + ' ' + stat.changeLabel"
+                [icon]="stat.icon" [status]="stat.changeType" />
+        </div>
+        }
+    </div>
+
+    <!-- Toolbar -->
+    <div class="dashboard-toolbar border-round-lg p-3">
+
+        <div class="grid align-items-center">
+
+            <!-- Tabs -->
+            <div class="col-12 md:col-8">
+                <div class="dashboard-tabs flex gap-2 overflow-x-auto">
+                    <p-button label="All" size="small" [severity]="activeTab() === 'all' ? 'info' : 'secondary'"
+                        (click)="setTab('all')" />
+
+                    <p-button label="To Do" size="small" [severity]="activeTab() === 'todo' ? 'info' : 'secondary'"
+                        (click)="setTab('todo')" />
+
+                    <p-button label="In Progress" size="small"
+                        [severity]="activeTab() === 'in_progress' ? 'info' : 'secondary'"
+                        (click)="setTab('in_progress')" />
+
+                    <p-button label="Done" size="small" [severity]="activeTab() === 'done' ? 'info' : 'secondary'"
+                        (click)="setTab('done')" />
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="col-12 md:col-4">
+                <div class="dashboard-actions flex justify-content-end gap-2">
+
+                    <p-splitButton [label]="priorityLabel()" icon="pi pi-filter" size="small"
+                        [severity]="selectedPriority() ? 'info' : 'secondary'" [model]="priorityMenu">
+                    </p-splitButton>
+
+                    <p-button label="New Task" icon="pi pi-plus" size="small" severity="info"
+                        (click)="createDialog.open()">
+                    </p-button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Board -->
+    <div class="grid" cdkDropListGroup>
+
+        <div class="col-12 md:col-4">
+            <app-board-column title="To Do" status="todo" [tasks]="todoTasks()" [connectedTo]="['in_progress', 'done']"
+                (edit)="createDialog.open($event)" (delete)="confirmDelete($event)" />
+        </div>
+
+        <div class="col-12 md:col-4">
+            <app-board-column title="In Progress" status="in_progress" [tasks]="inProgressTasks()"
+                [connectedTo]="['todo', 'done']" (edit)="createDialog.open($event)" (delete)="confirmDelete($event)" />
+        </div>
+
+        <div class="col-12 md:col-4">
+            <app-board-column title="Done" status="done" [tasks]="doneTasks()" [connectedTo]="['todo', 'in_progress']"
+                (edit)="createDialog.open($event)" (delete)="confirmDelete($event)" />
+        </div>
+
+    </div>
+
+
+
+
+    }
+
+</section>
+
+<app-create-task-dialog #createDialog (create)="createTask($event)">
+</app-create-task-dialog>
+
+<p-toast />
+<p-confirmdialog />

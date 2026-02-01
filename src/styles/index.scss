@@ -1,14 +1,7 @@
 /* Base */
-@use "./abstracts/variables";
-@use "./abstracts/functions";
-@use "./abstracts/mixins";
-
-/* Utilities */
-@use "./utilities/colors";
+@import "abstracts";
 
 /* Components */
-@use "./components/buttons";
-@use "./components/card";
-@use "./components/page";
-
+@import "components";
 @import "layout";
+@import "pages";

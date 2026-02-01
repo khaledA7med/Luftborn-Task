@@ -1,0 +1,58 @@
+<article class="task-card" [class.task-card--overdue]="task().isOverdue"
+    [class.task-card--done]="task().status === 'done'">
+    <!-- Header -->
+    <div class="task-card__header flex justify-content-between align-items-start">
+        <span class="task-card__priority" [class]="task().priority">
+            {{ task().priority | uppercase }}
+        </span>
+
+        <p-menu #menu [popup]="true" [model]="menuItems" appendTo="body"></p-menu>
+
+        <button type="button" class="task-card__menu" cdkDragDisabled (click)="openMenu($event, menu)">
+            <i class="pi pi-ellipsis-v"></i>
+        </button>
+    </div>
+
+    <!-- Title -->
+    <h4 class="task-card__title">
+        {{ task().title }}
+    </h4>
+
+    <!-- Description -->
+    <p class="task-card__description">
+        {{ task().description }}
+    </p>
+
+    <!-- Meta info -->
+    @if (task().isOverdue || task().tags.length) {
+    <div class="task-card__meta">
+        @if (task().isOverdue) {
+        <div class="task-card__due flex align-items-center gap-2">
+            <i class="pi pi-clock"></i>
+            <span>{{ task().dueDate }}</span>
+        </div>
+        }
+
+        @if (task().tags) {
+        <div class="task-card__category">
+            {{ task().tags[0] }}
+        </div>
+        }
+    </div>
+    }
+
+    <!-- Divider -->
+    <div class="task-card__divider"></div>
+
+    <!-- Footer -->
+    @if (task().assignee) {
+    <footer class="task-card__footer flex align-items-center gap-2">
+        <span class="task-card__avatar">
+            {{ task().assignee.avatar }}
+        </span>
+        <span class="task-card__name">
+            {{ task().assignee.name }}
+        </span>
+    </footer>
+    }
+</article>

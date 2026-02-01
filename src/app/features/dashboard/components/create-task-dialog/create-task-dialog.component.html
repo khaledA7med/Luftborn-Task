@@ -1,0 +1,48 @@
+<p-dialog [header]="dialogTitle()" [visible]="visible()" (visibleChange)="visible.set($event)" [modal]="true"
+    [draggable]="false" [dismissableMask]="false" [closeOnEscape]="false" [style]="{ width: '520px', height: '470px' }"
+    [transitionOptions]="'200ms cubic-bezier(0.4,0,0.2,1)'" (onHide)="close()">
+
+    <form [formGroup]="form" class="flex flex-column gap-3">
+
+        <!-- Title -->
+        <div class="flex flex-column gap-1">
+            <label>Title</label>
+            <input pInputText formControlName="title" class="w-full" />
+
+            @if (form.controls.title.touched && form.controls.title.invalid) {
+            <small style="color: red;">
+                Title is required (min 3 characters)
+            </small>
+            }
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-column gap-1">
+            <label>Description</label>
+            <textarea pInputText formControlName="description" rows="4" class="w-full" autoResize="true"></textarea>
+
+            @if (form.controls.description.touched && form.controls.description.invalid) {
+            <small style="color: red;">
+                Description is required
+            </small>
+            }
+        </div>
+
+        <!-- Priority -->
+        <div class="flex flex-column gap-1">
+            <label>Priority</label>
+            <p-dropdown class="w-full" [options]="priorities" optionLabel="label" optionValue="value"
+                formControlName="priority" placeholder="Select priority"></p-dropdown>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-content-end gap-2 mt-3">
+            <p-button label="Cancel" severity="secondary" (click)="close()"></p-button>
+
+            <p-button [label]="submitLabel()" severity="info" [disabled]="form.invalid" (click)="submit()">
+            </p-button>
+        </div>
+
+    </form>
+</p-dialog>
+<p-toast />

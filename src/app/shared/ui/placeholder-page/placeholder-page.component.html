@@ -1,1 +1,7 @@
-<p>placeholder-page works!</p>
+<section class="placeholder">
+    <h2 class="placeholder__title">{{ title() }}</h2>
+
+    @if (description()) {
+    <p class="placeholder__desc">{{ description() }}</p>
+    }
+</section>

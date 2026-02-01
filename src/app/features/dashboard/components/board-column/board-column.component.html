@@ -1,0 +1,19 @@
+<section class="board-column flex flex-column h-full">
+
+    <div class="board-column__header">
+        <span>{{ title() }}</span>
+        <span class="board-column__count">{{ tasks().length }}</span>
+    </div>
+
+    <div class="board-column__list" cdkDropList [id]="status()" [cdkDropListData]="tasks()"
+        [cdkDropListConnectedTo]="connectedTo()" (cdkDropListDropped)="drop($event)">
+        @for (t of tasks(); track t.id) {
+        <div cdkDrag [cdkDragData]="t">
+            <div cdkDragHandle>
+                <app-task-card [task]="t" (edit)="edit.emit($event)" (delete)="delete.emit($event)" [title]="t.title" />
+            </div>
+        </div>
+        }
+    </div>
+
+</section>

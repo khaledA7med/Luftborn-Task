@@ -1,0 +1,17 @@
+@use "../abstracts/variables" as v;
+
+.placeholder {
+  padding: v.$space-6;
+  text-align: center;
+  color: v.$color-text-muted;
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: v.$space-2;
+  }
+
+  &__desc {
+    font-size: 0.9rem;
+  }
+}

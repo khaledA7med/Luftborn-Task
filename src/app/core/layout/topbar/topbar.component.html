@@ -1,5 +1,10 @@
 <header class="topbar">
+    <!-- Topbar left -->
     <div class="topbar__left">
+        <button pButton icon="pi pi-bars" class="p-button-text inline-flex lg:hidden" aria-label="Toggle sidebar"
+            (click)="toggleSidebar.emit()">
+        </button>
+
         <div class="topbar__logo-image">
             <img src="images/logo.png" alt="logo">
         </div>
@@ -7,7 +12,8 @@
     </div>
 
     <div class="topbar__center">
-        <input pInputText type="text" placeholder="🔍 Search tasks..." aria-label="Search tasks" />
+        <input pInputText type="text" placeholder="🔍 Search tasks..." aria-label="Search tasks"
+            (input)="onSearch($event)" />
     </div>
 
     <div class="topbar__right">

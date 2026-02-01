@@ -1,10 +1,15 @@
 <div class="app-shell">
-    <app-topbar />
+    <app-topbar (toggleSidebar)="toggleSidebar()" />
 
     <div class="app-shell__body">
-        <app-sidebar />
+        <app-sidebar [open]="sidebarOpen" (close)="closeSidebar()" />
+
         <main class="app-shell__content">
             <router-outlet />
         </main>
     </div>
+
+    @if (sidebarOpen) {
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+    }
 </div>

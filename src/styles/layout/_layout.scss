@@ -3,13 +3,13 @@
 .app-shell {
   height: 100vh;
   display: grid;
-  grid-template-rows: v.$topbar-height 1fr;
+  grid-template-rows: 56px 1fr;
   background: v.$color-bg;
 }
 
 .app-shell__body {
   display: grid;
-  grid-template-columns: v.$sidebar-width 1fr;
+  grid-template-columns: 240px 1fr;
   min-height: 0;
 }
 

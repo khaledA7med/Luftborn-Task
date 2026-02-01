@@ -1,0 +1,17 @@
+<div class="stats-card">
+    <div class="stats-card__header">
+        @if (icon()) {
+        <span class="stats-card__icon" aria-hidden="true">{{ icon() }}</span>
+        }
+        <span class="stats-card__title">{{ title() }}</span>
+    </div>
+
+    <div class="stats-card__value">{{ value() }}</div>
+
+    @if (meta()) {
+    <div class="stats-card__meta" [class.positive]="status() === 'positive'" [class.neutral]="status() === 'neutral'"
+        [class.negative]="status() === 'negative'">
+        {{ meta() }}
+    </div>
+    }
+</div>

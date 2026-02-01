@@ -1,1 +1,10 @@
-<p>task-card-skeleton works!</p>
+<div class="task-skeleton">
+    @for (i of [].constructor(count()); track $index) {
+    <div class="task-skeleton__card">
+        <div class="skeleton-line w-30"></div>
+        <div class="skeleton-line w-80"></div>
+        <div class="skeleton-line w-70"></div>
+        <div class="skeleton-line w-40"></div>
+    </div>
+    }
+</div>

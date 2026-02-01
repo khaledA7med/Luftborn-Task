@@ -1,8 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 
-/* 1️⃣ SCSS modules FIRST */
-@use "./styles/index";
-
 /* 2️⃣ Plain CSS imports AFTER */
 @import "primeicons/primeicons.css";
 @import "primeflex/primeflex.css";
+
+/* 1️⃣ SCSS modules FIRST */
+@import "./styles/index";

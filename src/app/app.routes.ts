@@ -5,6 +5,21 @@ export const routes: Routes = [
   {
     path: '',
     component: ShellComponent,
-    children: [],
+    children: [
+      {
+        path: 'dashboard',
+        loadChildren: () =>
+          import('./features/dashboard/dashboard.routes').then(
+            (m) => m.dashboardRoutes,
+          ),
+      },
+
+      // Default redirect
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'dashboard',
+      },
+    ],
   },
 ];

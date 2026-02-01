@@ -1,0 +1,13 @@
+@use "../abstracts/variables" as v;
+
+.dashboard {
+  background: v.$color-bg; // page bg
+  padding: v.$space-4;
+}
+
+.dashboard-toolbar {
+  background: v.$color-surface;
+  border-radius: v.$radius-md;
+  padding: v.$space-3;
+  box-shadow: v.$shadow-xs;
+}

@@ -1,9 +1,8 @@
 @use "../abstracts/variables" as v;
 
 .sidebar {
-  width: v.$sidebar-width;
+  width: 240px;
   height: 100%;
-
   background: v.$color-surface;
   border-right: 1px solid v.$color-border;
 
@@ -11,9 +10,13 @@
   flex-direction: column;
   padding: v.$space-4;
 
+  transition:
+    transform 0.25s ease,
+    width 0.25s ease;
   box-shadow: 1px 0 0 rgba(0, 0, 0, 0.04);
 }
 
+/* Navigation */
 .sidebar__nav {
   display: flex;
   flex-direction: column;
@@ -27,15 +30,11 @@
 
   height: 44px;
   padding: 0 v.$space-4;
-
   border-radius: v.$radius-md;
+
   font-weight: 500;
   color: v.$color-text;
   text-decoration: none;
-
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
 }
 
 .sidebar__link:hover {
@@ -47,14 +46,78 @@
   color: #fff;
 }
 
-.sidebar__link.is-active i {
-  color: #fff;
-}
-
 .sidebar__bottom {
-  margin-top: v.$space-4;
+  margin-top: 0;
 }
 
-.sidebar__bottom .p-button {
-  width: 100%;
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+  }
+
+  .sidebar:not(.sidebar--open) + .sidebar-overlay {
+    display: none;
+  }
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .sidebar {
+    width: 72px;
+    padding: v.$space-3;
+  }
+
+  .sidebar__link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar__link span {
+    display: none;
+  }
+
+  .sidebar__bottom {
+    display: none;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    height: calc(100vh - 56px);
+    width: 240px;
+
+    transform: translateX(-100%);
+    z-index: 1100;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .sidebar.sidebar--open {
+    transform: translateX(0);
+  }
+
+  /* 🔥 restore full sidebar */
+  .sidebar__link {
+    justify-content: flex-start;
+    padding: 0 v.$space-4;
+  }
+
+  .sidebar__link span {
+    display: inline;
+  }
+
+  .sidebar__bottom {
+    display: block;
+  }
 }

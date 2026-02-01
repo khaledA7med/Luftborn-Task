@@ -1,7 +1,7 @@
 @use "../abstracts/variables" as v;
 
 .topbar {
-  height: v.$topbar-height;
+  height: 56px;
   background: v.$color-surface;
   border-bottom: 1px solid v.$color-border;
 
@@ -18,35 +18,33 @@
   gap: v.$space-3;
 }
 
+/* 🔹 Hide toggle by default */
+.sidebar-toggle {
+  display: none;
+}
+
+/* Logo */
 .topbar__logo-image {
   width: 40px;
   height: 40px;
   border-radius: v.$radius-md;
   background: v.$color-primary;
-
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.topbar__logo-image img {
-  width: 20px;
-  height: 20px;
-}
-
 .topbar__logo {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   color: v.$color-primary;
+  white-space: nowrap;
 }
 
 .topbar__center {
   flex: 1;
   max-width: 520px;
   margin: 0 v.$space-5;
-
-  display: flex;
-  align-items: center;
 }
 
 .topbar__right {
@@ -55,9 +53,24 @@
   gap: v.$space-4;
 }
 
-/* Responsive */
-@media (max-width: 960px) {
+/* Tablet & Mobile */
+@media (max-width: 1024px) {
   .topbar__center {
     display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 v.$space-3;
+  }
+
+  .topbar__logo {
+    font-size: 16px;
   }
 }

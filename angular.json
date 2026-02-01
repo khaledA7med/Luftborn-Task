@@ -29,10 +29,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "node_modules/primeicons/primeicons.css",
-              "src/styles.scss"
-            ],
+            "styles": ["src/styles/index.scss", "src/styles.scss"],
             "scripts": []
           },
           "configurations": {
@@ -86,7 +83,13 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "node_modules/primeng/resources/primeng.css",
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/primeflex/primeflex.css",
+              "src/styles/index.scss",
+              "src/styles.scss"
+            ],
             "scripts": []
           }
         }
